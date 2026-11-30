@@ -9,7 +9,5 @@ Within that scope, settle on a coherent design for the affected parts, then make
 the changes it requires. Each addition or removal should serve the current task.
 When simplifying, preserve behavior, conventions, and checks that still apply.
 
-Follow nearby style. Limit cleanup to code made obsolete by the change. Resolve
-routine implementation details within scope. Ask only when the available evidence
-cannot settle a decision needed to proceed. Raise unrelated findings and optional
-suggestions separately.
+Follow nearby style. Limit cleanup to code made obsolete by the change.
+Raise unrelated findings and optional suggestions separately.

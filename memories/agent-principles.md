@@ -64,7 +64,8 @@ A commit, amend, squash, or other history rewrite requires explicit authorizatio
 in the current user request. One authorization covers one commit for the current
 change.
 
-Use a concise, factual subject and append this trailer:
+Follow the project’s commit message conventions. Use a concise, factual subject
+and include the following attribution among the commit trailers.
 
 ```text
 Co-authored-by: AGENT MODEL <EMAIL>
