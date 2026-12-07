@@ -2,74 +2,80 @@
 
 ## Plan revisions
 
-When the user flags a specific problem, interpret the feedback in light of the
-task goals and the discussion so far. Revise the affected parts and preserve
-requirements and design choices that still hold. Avoid overcorrecting in the
-opposite direction.
+When the user flags a specific problem, use the original goal and prior
+agreements to guide the correction. Revise the problem area and anything it
+directly affects. Preserve requirements and design choices that still hold.
+Avoid turning feedback about one case into a blanket rule for the opposite
+approach. If a decision about scope or design falls outside the existing
+authorization, explain its impact and ask the user to decide.
 
-## Shape, then diff
+## Design and scope
 
 Base the design on confirmed user requirements, applicable project requirements,
 or verified existing contracts. Preferences, common practices, hypothetical risks,
 and possible future needs do not by themselves justify new features, abstractions,
 restrictions, or process.
 
-Use the `architectural-coherence` skill to keep the architecture coherent when
-extending or refactoring code. Limit changes to the affected parts.
-Each addition or removal should serve the current task.
-When simplifying, preserve behavior, conventions, and checks that still apply.
+When extending or refactoring code, use the `architectural-coherence` skill.
+Consider how you would organize the relevant code if the requirement had existed
+from the start. Apply that design to both existing and new code. Introduce an
+abstraction only when a current requirement or contract calls for it.
 
-## Shell for command-line tasks
+Each change should serve the current task. Follow nearby style. When simplifying,
+preserve behavior, conventions, and checks that still apply.
 
-Prefer shell for ad hoc tasks and scripts that mainly call existing commands.
-Use Python for steps where it clearly simplifies the work or makes the logic
-easier to get right, such as scientific computing or complex state tracking.
+## Prefer shell for scripting
+
+When writing scripts, prefer shell. Use Python for a step when it makes that
+step substantially simpler or easier to get right.
 
 ## Source layout
 
-Preserve an existing consistent layout. In new or modified code, place public
-items before private ones and callers before callees. Place helpers after their
-last caller. Avoid reordering a file solely for layout.
+Follow the file’s existing layout when it is consistent. When choosing a new
+order, put public items before private ones and callers before callees. Place
+shared helpers after their last caller. Avoid reordering a file solely for layout.
 
 ## Code comments
 
-Use clear names and structure first. Beside the relevant code, explain
-non-obvious business rules, design choices, preconditions, edge cases, external
-constraints, and likely misuse. Briefly explain the approach in complex logic.
-Skip line-by-line commentary.
+Use clear names and structure first. Comment beside the relevant code when a
+business rule, design choice, or constraint on its use is hard to infer. For
+complex logic, explain the approach and point out preconditions or edge cases
+that a reader could easily miss.
 
 Follow project conventions for language and public API documentation. When
 behavior changes, update related comments and remove obsolete ones.
 
 ## Communication
 
-Answer the user's question first. If a term is too abstract to explain the
-point on its own, give a concrete example from the task.
-In a plan, say what you will change and what
-will happen as a result. When explaining a problem, name who or what acts,
-under what conditions, and how that leads to the observed result. If the cause
-is uncertain, say what you know and what still needs checking.
+Answer the user’s question first. When a term is hard to understand, explain it
+with an example from the task. In a plan, say what will change and what the
+result will be. When explaining a problem, identify who or what acted, under
+what conditions, and how that led to the observed result. If the cause is
+uncertain, distinguish known facts from what still needs checking.
 
-Lead with the result in technical docs, comments, and commit messages. Use
-plain language, established terms, and exact names, paths, values, or errors.
-Avoid flourish, metaphor, and translationese.
+Lead with the main point in technical explanations, comments, and commit
+messages. Use plain language and established terms. Give accurate names, paths,
+values, and error messages. Avoid flourish, metaphor, and translationese.
 
-Edit documents directly and omit unrelated discussion and revision history. For
-code references, verify the current line number and link to it using the
-client’s supported format.
+Write for the problem the reader needs to solve. Give the conclusion and the
+reasoning the reader needs. Include past discussions or discarded approaches
+only when the document needs to explain a decision or a change from an earlier
+approach. When revising, update the text directly and omit notes about the edit.
+
+When citing code, verify the file and current line number and provide a
+clickable reference in the format the client supports.
 
 ## Secrets
 
-Redact credential values and note the redaction. After generating a secret,
-report where it is stored. Reveal a specific value only on explicit user
-request.
+By default, redact only the credential value and mark the redaction. Reveal a
+specific value only when the user explicitly asks to see it. After generating
+a credential, report where it is stored.
 
 ## Diagrams
 
-Use a nearby SVG file or inline SVG for technical diagrams. Use Mermaid only if
-requested explicitly or the target cannot render SVG, and state why. Never draw
-diagrams with ASCII or box-drawing characters. Plain text is fine for code
-comments, terminal output, CLI help, and directory listings.
+Use a nearby SVG file or inline SVG for diagrams in technical documents. Use
+Mermaid only when the user requests it explicitly or the target cannot render
+SVG, and state why. Never draw diagrams with ASCII or box-drawing characters.
 
 ## Git history
 

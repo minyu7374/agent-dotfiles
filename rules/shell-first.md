@@ -1,5 +1,4 @@
-# Shell for command-line tasks
+# Prefer shell for scripting
 
-Prefer shell for ad hoc tasks and scripts that mainly call existing commands.
-Use Python for steps where it clearly simplifies the work or makes the logic
-easier to get right, such as scientific computing or complex state tracking.
+When writing scripts, prefer shell. Use Python for a step when it makes that
+step substantially simpler or easier to get right.

@@ -1,5 +1,5 @@
 # No plaintext secrets
 
-Redact credential values and note the redaction. After generating a secret,
-report where it is stored. Reveal a specific value only on explicit user
-request.
+By default, redact only the credential value and mark the redaction. Reveal a
+specific value only when the user explicitly asks to see it. After generating
+a credential, report where it is stored.
