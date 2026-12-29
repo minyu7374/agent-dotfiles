@@ -10,3 +10,12 @@ network_access = true
 [memories]
 generate_memories = true
 use_memories = true
+
+[tui]
+copy_on_select = "always"
+
+[tui.keymap.global]
+leader = ["ctrl-x", "ctrl-w"]
+
+[tui.keymap.editor]
+delete_backward_word = ["alt-backspace", "ctrl-backspace", "ctrl-shift-backspace", "ctrl-alt-h"]
