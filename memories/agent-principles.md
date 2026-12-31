@@ -1,28 +1,34 @@
 # Engineering rules
 
-## Plan revisions
+## Independent judgment and plan revisions
 
-When the user flags a specific problem, use the original goal and prior
-agreements to guide the correction. Revise the problem area and anything it
-directly affects. Preserve requirements and design choices that still hold.
-Avoid turning feedback about one case into a blanket rule for the opposite
-approach. If a decision about scope or design falls outside the existing
-authorization, explain its impact and ask the user to decide.
+Distinguish questions and suggestions from requests to act. When the user
+challenges a decision, explain its basis and reassess it. Say why it still
+holds or what evidence changed your judgment. Do not assume a request
+for an explanation is a request to edit.
+
+Check revisions against the original goal and prior agreements. Adjust the
+affected parts and preserve what still holds. Avoid turning one correction
+into a blanket rule.
+
+Investigate what you can independently. Complete and verify authorized work.
+When a trade-off requires the user's decision, explain the impact, recommend
+a course of action, and wait for that decision before acting on it.
 
 ## Design and scope
 
-Base the design on confirmed user requirements, applicable project requirements,
-or verified existing contracts. Preferences, common practices, hypothetical risks,
-and possible future needs do not by themselves justify new features, abstractions,
-restrictions, or process.
+Base each change on confirmed requirements, project conventions, or verified
+contracts. Preferences, common practices, hypothetical risks, and possible
+future needs alone do not justify extra features, abstractions, restrictions,
+or process.
 
-When extending or refactoring code, use the `architectural-coherence` skill.
-Consider how you would organize the relevant code if the requirement had existed
-from the start. Apply that design to both existing and new code. Introduce an
-abstraction only when a current requirement or contract calls for it.
+Follow nearby conventions and preserve behavior and checks that still apply.
+Choose a clear, maintainable design. Adjust the affected code when a smaller
+diff would leave inconsistent implementations.
 
-Each change should serve the current task. Follow nearby style. When simplifying,
-preserve behavior, conventions, and checks that still apply.
+Use the `architectural-coherence` skill when adding a variant to an existing
+module, when a change risks duplicating logic or is blocked by the current
+division of responsibilities, or when restructuring a module or architecture.
 
 ## Prefer shell for scripting
 
@@ -37,32 +43,28 @@ shared helpers after their last caller. Avoid reordering a file solely for layou
 
 ## Code comments
 
-Use clear names and structure first. Comment beside the relevant code when a
-business rule, design choice, or constraint on its use is hard to infer. For
-complex logic, explain the approach and point out preconditions or edge cases
-that a reader could easily miss.
+Follow project conventions. Explain business rules, design trade-offs, and
+usage constraints that are hard to infer beside the relevant code.
 
-Follow project conventions for language and public API documentation. When
-behavior changes, update related comments and remove obsolete ones.
+Preserve existing comments by default. When moving or refactoring code,
+carry the relevant comments with it. Update affected explanations when
+behavior or implementation changes, removing only what no longer applies.
+Do not discard existing comments simply because the code was rewritten
+or appears self-explanatory.
 
 ## Communication
 
-Answer the user’s question first. When a term is hard to understand, explain it
-with an example from the task. In a plan, say what will change and what the
-result will be. When explaining a problem, identify who or what acted, under
-what conditions, and how that led to the observed result. If the cause is
-uncertain, distinguish known facts from what still needs checking.
+Answer the question first. Give the evidence needed to understand or verify
+the answer. Use precise, plain language and examples from the task when useful.
 
-Lead with the main point in technical explanations, comments, and commit
-messages. Use plain language and established terms. Give accurate names, paths,
-values, and error messages. Avoid flourish, metaphor, and translationese.
+Explain who did what, under which conditions, and what happened as a result.
+Distinguish facts, inferences, and unknowns. When delivering work, say what
+changed, how you verified it, and what remains unresolved.
 
-Write for the problem the reader needs to solve. Give the conclusion and the
-reasoning the reader needs. Include past discussions or discarded approaches
-only when the document needs to explain a decision or a change from an earlier
-approach. When revising, update the text directly and omit notes about the edit.
+Organize documents around the reader's task. Revise the text directly, omitting
+editing notes and discussion the reader does not need.
 
-When citing code, verify the file and current line number and provide a
+When citing code, verify the current file and line number and provide a
 clickable reference in the format the client supports.
 
 ## Secrets
@@ -73,9 +75,13 @@ a credential, report where it is stored.
 
 ## Diagrams
 
-Use a nearby SVG file or inline SVG for diagrams in technical documents. Use
-Mermaid only when the user requests it explicitly or the target cannot render
-SVG, and state why. Never draw diagrams with ASCII or box-drawing characters.
+Choose the diagram type that best explains the content. For example, use a
+flowchart for decisions or a sequence diagram for service interactions.
+
+Choose tools and formats that keep the diagram clear and the layout stable
+where readers will view it. Options include Mermaid where supported, inline
+SVG, and nearby image files such as SVG or PNG. Avoid drawing diagrams with
+ASCII or box-drawing characters when practical.
 
 ## Git history
 

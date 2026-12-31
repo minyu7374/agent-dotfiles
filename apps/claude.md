@@ -18,7 +18,7 @@ Claude Code 由本仓直接管理:自定义规则/技能/公共配置快照经 `
 - **插件**:`superpowers`(主框架) + `context7` + 各语言 LSP(`gopls`/`pyright`/`clangd`,按所用语言临时开关,用到再开)。
 - **MCP**:`context7`(来自 context7 插件)。需要其它 MCP 时按需在 settings.json 单独引入。
 - **技能**:Superpowers 工程技能随插件走，版本与安装方式见[开源插件清单](../open-source.md#superpowers)；文档技能的可见性设置见[技能清单](../SKILLS.md)。
-- **规则(always-on)**:`architectural-coherence`、`minimal-change`、`function-layout`、`technical-writing` 等 —— 由 Claude Code 原生加载 `~/.claude/rules/`,与是否装插件无关。
+- **规则(always-on)**:`architectural-coherence`、`design-scope`、`function-layout`、`technical-writing` 等 —— 由 Claude Code 原生加载 `~/.claude/rules/`,与是否装插件无关。
 
 ## 应用命令
 

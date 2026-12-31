@@ -130,15 +130,32 @@ PY
 sync_rules() {
   local dest="$1"
   run mkdir -p "$dest"
-  # 旧版单语、英文版和中文版分别发布过 language.md，只清理与仓库旧版一致的文件。
-  local retired="$dest/language.md"
-  if [[ -f "$retired" && ! -L "$retired" ]]; then
-    case "$(cksum < "$retired")" in
-      '3930273477 75'|'3030237943 91'|'2821937016 79') run rm -f "$retired" ;;
-    esac
-  fi
   for f in "$TEXT_ROOT"/rules/*.md; do
     run cp "$f" "$dest/"
+  done
+
+  remove_retired_rule "$dest/language.md" \
+    '3930273477 75' '3030237943 91' '2821937016 79'
+  remove_retired_rule "$dest/minimal-change.md" \
+    '2319725650 437' '3897845508 403' '906627495 668' '2566888959 579' \
+    '2281180291 802' '2168723544 702' '4046943179 1516' '3557326693 1770' \
+    '1481299728 921' '3093034711 278' '1853911688 1461'
+  remove_retired_rule "$dest/diagrams-svg-first.md" \
+    '4155325426 263' '2802831402 248' '1755659681 319' '3356451014 317' \
+    '47832141 344' '855345280 330' '4052214901 971'
+}
+
+# 只清理与仓库旧版校验值一致的规则，保留本地修改和符号链接。
+remove_retired_rule() {
+  local path="$1" actual expected
+  shift
+  [[ -f "$path" && ! -L "$path" ]] || return 0
+  actual="$(cksum < "$path")"
+  for expected in "$@"; do
+    if [[ "$actual" == "$expected" ]]; then
+      run rm -f "$path"
+      return
+    fi
   done
 }
 

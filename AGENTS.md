@@ -33,9 +33,9 @@ Report source edits, synchronization, and client reload status separately.
 
 Match nearby formatting: shell scripts use two-space indentation and `set -euo pipefail`. Use descriptive lowercase, hyphenated names for rules and skills, such as `plan-calibration.md`.
 
-Write explanatory documentation in Simplified Chinese and preserve English agent-facing hook text. Write plainly. Use SVG for technical diagrams; Mermaid requires an explicit request or an SVG-incapable target, with the reason stated.
+Write explanatory documentation in Simplified Chinese and preserve English agent-facing hook text. Write plainly. Follow the [diagram rule](rules/diagrams.md) when illustrating technical documents.
 
-Follow the [source layout rule](rules/function-layout.md). When extending or refactoring code, use the [architectural-coherence skill](skills/architectural-coherence/SKILL.md). Present a proportional design and obtain approval before non-trivial changes.
+Follow the [source layout rule](rules/function-layout.md). Use the [architectural-coherence skill](skills/architectural-coherence/SKILL.md) when the [architecture rule](rules/architectural-coherence.md) applies. Present a proportional design and obtain approval before non-trivial changes.
 
 ## Testing Guidelines
 
@@ -43,6 +43,6 @@ No test framework, coverage threshold, or formatter/linter is configured in trac
 
 ## Commit & Pull Request Guidelines
 
-History uses concise factual subjects in Chinese or English, such as `add rule: diagrams-svg-first`; no uniform prefix is enforced. Agents must obtain explicit authorization before committing or rewriting history. Agent-created commits include `Co-authored-by: Codex MODEL <noreply@openai.com>` using the actual model, omitted if unknown.
+History uses concise factual subjects in Chinese or English, such as `明确方案规划和问题解释的表达要求`. No uniform prefix is enforced. Agents must obtain explicit authorization before committing or rewriting history. Agent-created commits include `Co-authored-by: Codex MODEL <noreply@openai.com>` using the actual model, omitted if unknown.
 
 PR descriptions should identify the change, affected assistants, verification performed, and relevant issues. Never publish plaintext credentials; keep private machine configuration out of snapshots.

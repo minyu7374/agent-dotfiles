@@ -1,9 +1,10 @@
 # Code comments
 
-Use clear names and structure first. Comment beside the relevant code when a
-business rule, design choice, or constraint on its use is hard to infer. For
-complex logic, explain the approach and point out preconditions or edge cases
-that a reader could easily miss.
+Follow project conventions. Explain business rules, design trade-offs, and
+usage constraints that are hard to infer beside the relevant code.
 
-Follow project conventions for language and public API documentation. When
-behavior changes, update related comments and remove obsolete ones.
+Preserve existing comments by default. When moving or refactoring code,
+carry the relevant comments with it. Update affected explanations when
+behavior or implementation changes, removing only what no longer applies.
+Do not discard existing comments simply because the code was rewritten
+or appears self-explanatory.

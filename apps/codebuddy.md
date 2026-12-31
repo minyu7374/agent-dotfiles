@@ -15,7 +15,7 @@ CodeBuddy 原生加载 `~/.codebuddy/rules/*.md` 与 `skills/`。本仓直接同
 ## 能力构成
 
 - **插件**: `superpowers` 只从 `codebuddy-plugins-official` 安装/启用；版本与升级命令见[开源插件清单](../open-source.md#superpowers)。
-- **规则(always-on)**: `architectural-coherence`、`minimal-change`、`function-layout`、`technical-writing` 等 —— 由 CodeBuddy 原生加载 `~/.codebuddy/rules/`。
+- **规则(always-on)**: `architectural-coherence`、`design-scope`、`function-layout`、`technical-writing` 等 —— 由 CodeBuddy 原生加载 `~/.codebuddy/rules/`。
 - **技能**: `architectural-coherence` + 开源文档技能(`docx`/`pdf`/`pptx`/`xlsx`/`skill-creator`)。
 
 ## 应用命令

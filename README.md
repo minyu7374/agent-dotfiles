@@ -7,7 +7,7 @@ Claude Code、Codex、Gemini / Antigravity、OpenCode、CodeBuddy 的共享配�
 
 ## 维护边界
 
-- **复用优先**：Superpowers 提供工程方法，本仓补充方案修订、架构一致性和个人约定。
+- **复用优先**：Superpowers 提供工程方法，本仓补充独立判断与方案修订、设计范围、架构一致性和个人约定。
 - **开源内容不入库**：来源、安装、升级和版本状态集中在[开源插件清单](open-source.md)，技能说明见[SKILLS.md](SKILLS.md)。
 - **原生管理 provider 和模型**：本仓不接管登录凭据、模型选择或 OpenCode JSON / JSONC 配置。
 
